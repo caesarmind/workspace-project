@@ -1,0 +1,25 @@
+﻿// Copyright (c) 2023-present Workspace, Inc. All Rights Reserved.
+
+package meetings
+
+import (
+	"os/exec"
+)
+
+const (
+	ffmpegPluginPath = "./plugins/workspace-ai/dist/ffmpeg"
+)
+
+// resolveFFMPEGPath checks for ffmpeg installation and returns the appropriate path
+func resolveFFMPEGPath() string {
+	_, standardPathErr := exec.LookPath("ffmpeg")
+	if standardPathErr != nil {
+		_, pluginPathErr := exec.LookPath(ffmpegPluginPath)
+		if pluginPathErr != nil {
+			return ""
+		}
+		return ffmpegPluginPath
+	}
+
+	return "ffmpeg"
+}

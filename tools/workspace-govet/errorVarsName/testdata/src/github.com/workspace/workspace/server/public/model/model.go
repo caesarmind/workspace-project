@@ -1,0 +1,23 @@
+﻿package model
+
+// AppError is a mock of Workspace's AppError type for testing
+type AppError struct {
+	Id            string
+	Message       string
+	DetailedError string
+	StatusCode    int
+}
+
+func (e *AppError) Error() string {
+	return e.Message
+}
+
+// NewAppError creates a new AppError
+func NewAppError(where string, message string, params map[string]any, details string, status int) *AppError {
+	return &AppError{
+		Id:            where,
+		Message:       message,
+		DetailedError: details,
+		StatusCode:    status,
+	}
+}

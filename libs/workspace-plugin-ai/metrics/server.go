@@ -1,0 +1,25 @@
+﻿// Copyright (c) 2023-present Workspace, Inc. All Rights Reserved.
+
+package metrics
+
+import (
+	"fmt"
+	"log/slog"
+	"net/http"
+
+	"github.com/prometheus/client_golang/prometheus/promhttp"
+)
+
+type ErrorLoggerWrapper struct {
+}
+
+func (el *ErrorLoggerWrapper) Println(v ...any) {
+	slog.Warn("metric server error", "error", fmt.Sprint(v...))
+}
+
+// NewMetricsHandler creates an HTTP handler to expose metrics.
+func NewMetricsHandler(metricsService Metrics) http.Handler {
+	return promhttp.HandlerFor(metricsService.GetRegistry(), promhttp.HandlerOpts{
+		ErrorLog: &ErrorLoggerWrapper{},
+	})
+}

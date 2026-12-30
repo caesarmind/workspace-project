@@ -1,0 +1,20 @@
+﻿import type React from 'react';
+
+import type {AnalyticsState} from '@workspace/types/admin';
+import type {Channel} from '@workspace/types/channels';
+
+export type Notice = {
+    name: string;
+    adminOnly?: boolean;
+    title: React.ReactNode;
+    icon?: React.ReactNode;
+    body: React.ReactNode;
+    allowForget: boolean;
+    show?(
+        serverVersion: string,
+        config: any,
+        license: any,
+        analytics?: AnalyticsState,
+        currentChannel?: Channel,
+    ): boolean;
+};

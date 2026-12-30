@@ -1,0 +1,17 @@
+﻿.deliveryTracking-section-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    .Tag {
+        position: relative;
+        top: -1px;
+    }
+}
+
+.deliveryTracking-error {
+    margin-top: 8px;
+    color: var(--error-text);
+    font-size: 12px;
+    font-weight: 400;
+}

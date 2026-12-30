@@ -1,0 +1,1 @@
+﻿export {default, CLASSIFICATION_ATTRIBUTE_ROUTE} from './classification_attribute';

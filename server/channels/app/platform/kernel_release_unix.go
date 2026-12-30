@@ -1,0 +1,13 @@
+﻿//go:build linux || darwin
+
+package platform
+
+import "golang.org/x/sys/unix"
+
+func getKernelRelease() (*string, error) {
+	var uname unix.Utsname
+	if err := unix.Uname(&uname); err != nil {
+		return nil, err
+	}
+	return new(unix.ByteSliceToString(uname.Release[:])), nil
+}

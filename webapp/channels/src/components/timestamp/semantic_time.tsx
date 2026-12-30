@@ -1,0 +1,25 @@
+﻿import {DateTime} from 'luxon';
+import React, {memo} from 'react';
+import type {FC, ReactNode, TimeHTMLAttributes} from 'react';
+
+export type Props = {
+    value: Date;
+    children?: ReactNode;
+} & TimeHTMLAttributes<HTMLTimeElement>;
+
+const SemanticTime: FC<Props> = ({
+    value,
+    children,
+    ...props
+}: Props) => {
+    return (
+        <time
+            {...props}
+            dateTime={DateTime.fromJSDate(value).toLocal().toISO({includeOffset: false}) ?? undefined}
+        >
+            {children}
+        </time>
+    );
+};
+
+export default memo(SemanticTime);

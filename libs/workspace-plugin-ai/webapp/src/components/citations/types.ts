@@ -1,0 +1,11 @@
+﻿// Copyright (c) 2023-present Workspace, Inc. All Rights Reserved.
+
+export interface Annotation {
+    type: 'url_citation';
+    start_index: number;
+    end_index: number;
+    url?: string;
+    title?: string;
+    cited_text?: string;
+    index: number;
+}

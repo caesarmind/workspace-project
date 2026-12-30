@@ -1,0 +1,3 @@
+﻿import type {PropertyPermissionLevel} from '@workspace/types/properties';
+
+export const POST_VALUE_SETTER: PropertyPermissionLevel = 'creator';

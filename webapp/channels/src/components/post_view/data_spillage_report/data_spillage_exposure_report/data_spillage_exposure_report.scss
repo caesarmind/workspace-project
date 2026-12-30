@@ -1,0 +1,13 @@
+﻿.DataSpillageExposureReport {
+    display: flex;
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .LoadingSpinner {
+        line-height: 0;
+    }
+}

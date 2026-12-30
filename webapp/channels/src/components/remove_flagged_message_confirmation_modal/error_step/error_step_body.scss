@@ -1,0 +1,11 @@
+﻿.KeepRemoveFlaggedMessageConfirmationModal .body {
+    .ErrorStepBody {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        .errorRetryBtn {
+            width: min-content;
+        }
+    }
+}

@@ -1,0 +1,21 @@
+﻿import type {ServerLimits} from '@workspace/types/limits';
+import type {GlobalState} from '@workspace/types/store';
+
+export function getServerLimits(state: GlobalState): ServerLimits {
+    return state.entities.limits.serverLimits;
+}
+
+// Add new selectors for post history limits
+export function getPostHistoryLimit(state: GlobalState): number {
+    const limits = getServerLimits(state);
+    return limits?.postHistoryLimit ?? 0;
+}
+
+export function hasPostHistoryLimit(state: GlobalState): boolean {
+    const limits = getServerLimits(state);
+    return (limits?.postHistoryLimit ?? 0) > 0;
+}
+
+export function shouldShowPostHistoryLimits(state: GlobalState): boolean {
+    return getPostHistoryLimit(state) > 0;
+}

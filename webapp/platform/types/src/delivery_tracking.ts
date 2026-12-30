@@ -1,0 +1,8 @@
+﻿export type DeliveryTrackingConfig = {
+    Enable: boolean;
+    EnableForAllChannels: boolean;
+
+    // ChannelIds fully replaces the stored list on save. Only meaningful when
+    // EnableForAllChannels is false.
+    ChannelIds: string[];
+};

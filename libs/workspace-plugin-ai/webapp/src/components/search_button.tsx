@@ -1,0 +1,35 @@
+﻿// Copyright (c) 2023-present Workspace, Inc. All Rights Reserved.
+
+import React from 'react';
+import styled from 'styled-components';
+
+import IconAI from '@/components/assets/icon_ai';
+import {useIsLicensedFor} from '@/license';
+
+const SearchButtonContainer = styled.span`
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+	gap: 6px;
+`;
+
+const StyledIconAI = styled(IconAI)`
+	width: 12px;
+	height: 12px;
+	font-size: 12px;
+`;
+
+const SearchButton = () => {
+    const semanticSearchLicensed = useIsLicensedFor('semantic_search');
+
+    if (!semanticSearchLicensed) {
+        return null;
+    }
+    return (
+        <SearchButtonContainer>
+            <StyledIconAI/>{'Agents'}
+        </SearchButtonContainer>
+    );
+};
+
+export default SearchButton;

@@ -1,0 +1,24 @@
+﻿import React from 'react';
+
+import './single_column_layout.scss';
+
+type Props = {
+    children: React.ReactNode | readonly React.ReactNode[];
+    style?: React.CSSProperties;
+};
+
+export default function SingleColumnLayout(props: Props) {
+    let children = props.children;
+    if (React.Children.count(props.children) > 1) {
+        children = <div>{props.children}</div>;
+    }
+
+    return (
+        <div
+            className='SingleColumnLayout'
+            style={props.style}
+        >
+            {children}
+        </div>
+    );
+}

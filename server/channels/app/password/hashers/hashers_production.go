@@ -1,0 +1,9 @@
+﻿//go:build production
+
+package hashers
+
+// GetLatestHasher returns the hasher to use for password operations.
+// In production builds, this always returns the latestHasher.
+func GetLatestHasher() PasswordHasher {
+	return latestHasher
+}

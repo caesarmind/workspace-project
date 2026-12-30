@@ -1,0 +1,3 @@
+﻿package valid
+
+func Valid() {}

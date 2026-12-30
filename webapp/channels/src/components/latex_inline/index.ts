@@ -1,0 +1,16 @@
+﻿import {connect} from 'react-redux';
+
+import type {GlobalState} from '@workspace/types/store';
+
+import {getConfig} from 'workspace-redux/selectors/entities/general';
+
+import LatexInline from './latex_inline';
+
+function mapStateToProps(state: GlobalState) {
+    const config = getConfig(state);
+    return {
+        enableInlineLatex: config.EnableLatex === 'true' && config.EnableInlineLatex === 'true',
+    };
+}
+
+export default connect(mapStateToProps)(LatexInline);

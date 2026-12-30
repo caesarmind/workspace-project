@@ -1,0 +1,11 @@
+﻿package model
+
+import (
+	"testing"
+
+	"github.com/stretchr/testify/require"
+)
+
+func TestPostAttributesPropertyGroupNameIsValid(t *testing.T) {
+	require.True(t, IsValidPropertyGroupName(PostAttributesPropertyGroupName))
+}

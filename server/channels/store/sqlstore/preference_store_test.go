@@ -1,0 +1,11 @@
+﻿package sqlstore
+
+import (
+	"testing"
+
+	"github.com/workspace/workspace/server/v8/channels/store/storetest"
+)
+
+func TestPreferenceStore(t *testing.T) {
+	StoreTestWithSqlStore(t, storetest.TestPreferenceStore)
+}

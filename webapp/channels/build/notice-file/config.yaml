@@ -1,0 +1,15 @@
+﻿---
+
+title: "Workspace Web App"
+description: "This document includes a list of open source components used in Workspace Web App, including those that have been modified."
+reviewers: 
+  - "workspace/release-managers"
+  - "workspace/web-platform"
+search:
+  - "package.json"
+  - "packages/**/package.json"
+dependencies: []
+devDependencies: 
+  - "webpack"
+
+...

@@ -1,0 +1,7 @@
+﻿package config
+
+// replaceFile writes data in place on Windows, which renameio doesn't support. The in-place
+// write still never truncates the file before the new contents are written.
+func replaceFile(path string, data []byte) error {
+	return writeFileInPlace(path, data, 0600)
+}
